@@ -7,6 +7,8 @@ import { AddToCartDialog } from '@/components/AddToCartDialog';
 import { Price } from '@/components/Price';
 import { Stars } from '@/components/StarRating';
 import { getRatingStats } from '@/lib/reviews';
+import { getActiveNotice } from '@/lib/store-notice';
+import { StoreNoticeBanner, StoreNoticePopup } from '@/components/StoreNoticePopup';
 import { PromotionQueue } from '@/components/PromotionPopup';
 import { getPromotionsForMember } from '@/lib/promotions';
 
@@ -28,8 +30,8 @@ export default async function StorePage({
     .order('name');
   if (term) query = query.ilike('name', `%${term.replace(/[\\%_]/g, (c) => '\\' + c)}%`);
 
-  const [{ data, error }, cart, promotions, ratings] = await Promise.all([
-    query, getCartLines(member.id), getPromotionsForMember(member.id), getRatingStats(),
+  const [{ data, error }, cart, promotions, ratings, notice] = await Promise.all([
+    query, getCartLines(member.id), getPromotionsForMember(member.id), getRatingStats(), getActiveNotice(),
   ]);
   const items = (data ?? []) as CatalogueItem[];
   // Quantity in the cart per item, across all its sizes and colours
@@ -51,6 +53,7 @@ export default async function StorePage({
               <Link href="/admin/promotions" className="page-header__link">Promotions</Link>
               <Link href="/admin/suppliers" className="page-header__link">Suppliers</Link>
               <Link href="/admin/reviews" className="page-header__link">Reviews</Link>
+              <Link href="/admin/notice" className="page-header__link">Store Notice</Link>
               <Link href="/admin/members-import" className="page-header__link">Import Members</Link>
               <Link href="/admin/banking" className="page-header__link">Banking Details</Link>
             </>
@@ -59,6 +62,7 @@ export default async function StorePage({
       </div>
 
       <div className="page-body">
+        {notice && <StoreNoticeBanner notice={notice} />}
         {error && (
           <div className="message-strip message-strip--error" role="alert">
             The store could not be loaded: {error.message}
@@ -125,6 +129,8 @@ export default async function StorePage({
       {/* Pop-up for promotions this member hasn't responded to yet.
           Always rendered, so it stays open while the page refreshes after "Add to Cart". */}
       <PromotionQueue promotions={promotions} />
+      {/* Rendered last so the store notice (e.g. holiday closure) opens on top; promotions show after it's closed */}
+      {notice && <StoreNoticePopup notice={notice} />}
     </>
   );
 }

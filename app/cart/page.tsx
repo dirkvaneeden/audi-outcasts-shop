@@ -6,12 +6,14 @@ import { CartQuantity } from '@/components/CartQuantity';
 import { PlaceOrderButton } from '@/components/PlaceOrderButton';
 import { LineOptions } from '@/components/LineOptions';
 import { Price } from '@/components/Price';
+import { getActiveNotice } from '@/lib/store-notice';
+import { StoreNoticeBanner } from '@/components/StoreNoticePopup';
 
 export const dynamic = 'force-dynamic';
 
 export default async function CartPage() {
   const member = await requireMember();
-  const { lines, error } = await getCartLines(member.id);
+  const [{ lines, error }, notice] = await Promise.all([getCartLines(member.id), getActiveNotice()]);
   const { count, total } = cartTotals(lines);
 
   return (
@@ -27,6 +29,7 @@ export default async function CartPage() {
       </div>
 
       <div className="page-body">
+        {notice && lines.length > 0 && <StoreNoticeBanner notice={notice} />}
         {error && (
           <div className="message-strip message-strip--error" role="alert">
             The cart could not be loaded: {error}
