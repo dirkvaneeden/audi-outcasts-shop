@@ -11,7 +11,9 @@ export async function ShellBar() {
     <header className="shellbar">
       <Link href="/" className="shellbar__brand" aria-label="Go to the store">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/logo-rings-white.png" alt="" className="shellbar__logo-img" width={84} height={30} />
+        <span className="shellbar__logo-tile">
+          <img src="/brand/logo-audi-icon.png" alt="" className="shellbar__logo-icon" width={180} height={104} />
+        </span>
         <span className="shellbar__title">Audi Outcasts Store</span>
       </Link>
 

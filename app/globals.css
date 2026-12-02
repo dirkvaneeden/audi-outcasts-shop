@@ -1051,3 +1051,16 @@ a.product__image { display: grid; }
 @media (max-width: 639px) {
   .notice { width: 100vw; max-width: 100vw; }
 }
+
+/* ======================================================================
+   Shell bar logo: rings + Audi icon on a white tile
+   ====================================================================== */
+.shellbar__logo-tile {
+  display: inline-flex; align-items: center; flex: none;
+  padding: 0.25rem 0.5rem; background: #fff; border-radius: 0.3125rem;
+}
+.shellbar__logo-icon { display: block; height: 1.875rem; width: auto; }
+@media (max-width: 639px) {
+  .shellbar__logo-tile { padding: 0.1875rem 0.4375rem; }
+  .shellbar__logo-icon { height: 1.75rem; }
+}
